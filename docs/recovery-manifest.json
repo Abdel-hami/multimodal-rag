@@ -1,0 +1,516 @@
+{
+  "source_commit": "5909bde8a044149a89f39f31c4bd33e7929c0b2c",
+  "verified_before_changes": true,
+  "files": [
+    {
+      "path": ".github/workflows/deploy-main.yml",
+      "blob": "a13c373f63c5056cd815600f9eea70923eafe969",
+      "sha256": "a6d8650599b94d28649309db4fef58c4580a69bec494dcc887f1968c5960b803"
+    },
+    {
+      "path": ".github/workflows/develop-main.yml",
+      "blob": "86c3660ad83e4ec672728e6324afa98aaff3ed17",
+      "sha256": "44b6c6b3862bbb41e7bdc8ae565dd712b9b9761fd645824bedfd1e550ec4e908"
+    },
+    {
+      "path": ".gitignore",
+      "blob": "8148c4f5599f89fe1baeec5bcbc170bf0f89be1e",
+      "sha256": "8988bbf1a5794af9e07bd0418a71daad04b641caf87bcf51fc088e3f3e2a8637"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "blob": "2fe2d1b998d7d124825f3eaeb833f88d70796c42",
+      "sha256": "ebc87506d38287a9c9265c9b044fe5d6d494d1be7a50fc007f6390e112228ab5"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "85f692d8528ccf38cb5c9985b1014838282a5c96",
+      "sha256": "5b876dcc128e9b6f3ed585407463ba1cb71846dafabb0fbec29049373a221f07"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docker/.gitignore",
+      "blob": "87c43badc8f67033b049c4a79d778aa6d2b6c108",
+      "sha256": "e953c5221cb489c4d6baa9d37ecc18001f7ce978690fe3d399297eb367dcdfe4"
+    },
+    {
+      "path": "docker/docker-compose.yml",
+      "blob": "973b0178574d819ef31d33388bbca8bcf11eac4a",
+      "sha256": "504e553f030b65ae33cf69cc607b52f91cf6b74e1d9cbe925ceb67c3bfa26554"
+    },
+    {
+      "path": "docker/env/.env.example.app",
+      "blob": "cf0a27dc7c299fdcb7db0f39376778a5f1298427",
+      "sha256": "45825dcccf77a59f2720865c4afb9ceb6bf20c9b64a82facb2bfbd84cca57b83"
+    },
+    {
+      "path": "docker/env/.env.example.grafana",
+      "blob": "5d6bd0131c381eccaac9902f47961122b40ce25b",
+      "sha256": "c1bdf7c6dfcdbeb2d9e726b0ded9a005e2b6e6e25c58aebb73437f1780caff86"
+    },
+    {
+      "path": "docker/env/.env.example.postgres",
+      "blob": "2e69bacf1e6ea1bfdf6783343b4f678e59dc025c",
+      "sha256": "64b63b6a9e5e62b561847468d24da96b16ed72fed0df100cdccd0ef3f0299322"
+    },
+    {
+      "path": "docker/env/.env.example.postgres-exporter",
+      "blob": "d0797aa3353f25fe8b434bec88d1b9a8811a362b",
+      "sha256": "62286dec540fe39ca11f34e3ee4dce36512d0100615862c4144fd34eca037515"
+    },
+    {
+      "path": "docker/nginx/default.conf",
+      "blob": "87632089f096dce84fc6a804f1ba3c835870dda7",
+      "sha256": "dd957f98da8ee4b9f6a6e834e25fe28f5cf6fb4826fb7f469316e58dbb195a40"
+    },
+    {
+      "path": "docker/prometheus/prometheus.yml",
+      "blob": "b4ca0c15e35c04171b6dee1e12d5a5b6b8d778cd",
+      "sha256": "c5261f4d7530619313b22e6f405e6658071f2acf2d99f64ed5a60576fcc3e913"
+    },
+    {
+      "path": "docker/rag/Dockerfile",
+      "blob": "68ea890f7c19008137f920cd69060b4568702cf5",
+      "sha256": "990757b87a42a651e18015304f1ac22c2866f6b09d6536ec62d6debc7901e21c"
+    },
+    {
+      "path": "docker/rag/alembic.example.ini",
+      "blob": "ab26cd3b4760d5f2fb1cdf3fff73f9b67c415e07",
+      "sha256": "75e981998c12023ab2b1488324395a451df03b84f7970960c390ba23e8c6a9bd"
+    },
+    {
+      "path": "docker/rag/entrypoint.sh",
+      "blob": "50db0598087310f93e91e2f02a038ab472dd6a23",
+      "sha256": "70e3784969cb0ecd2f66a129e3ac4354bca011b6a958cbb0c1bd8a4251beb979"
+    },
+    {
+      "path": "src/.env.example",
+      "blob": "964dd19a94d3705bfe1237233005b86689239121",
+      "sha256": "0e6188c2625314c4a9790ee0392c52e0691bf1ac3dc27da57e007df6f1ac0389"
+    },
+    {
+      "path": "src/README.md",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/assets/.gitignore",
+      "blob": "d3d35cfd3cb5dcbea116b6e503cf6fcb76893f2b",
+      "sha256": "d16c16510e75adbd60e1cae2841fba21ccf0870ec72107d91609e0c965d1cd70"
+    },
+    {
+      "path": "src/assets/.gitkeep",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/assets/eval/eval_dataset.json",
+      "blob": "44908898e2cad65ae0d43a60e6fbcf5df5b1da7a",
+      "sha256": "33e8c50974d6cc84a19e0309ff3164d753c24a717863b85102e50cca64a9df3c"
+    },
+    {
+      "path": "src/assets/eval/rag_results.json",
+      "blob": "bc9dfe884a0ca99512d03976cf3f385ecc660931",
+      "sha256": "7f7724bcaf28f5d281043aeae1b5f2c3b1d64702aaad74e706904bd8e9c5d642"
+    },
+    {
+      "path": "src/assets/eval/ragas_report.csv",
+      "blob": "b21d81fcab4e24edf45c182f6a8858a626bcd01b",
+      "sha256": "7896676e4b13de114644a504e496b04d0a614e124496259ffe683c292dc71108"
+    },
+    {
+      "path": "src/build_golden_dataset.py",
+      "blob": "0108b2c5735f291dd0e5a5504da31c487cc88d79",
+      "sha256": "c819f246023b6d03402ac8b60514fbc3e6466374a87ad4994f623ead8eadd815"
+    },
+    {
+      "path": "src/controllers/BaseController.py",
+      "blob": "d3833072f5e472f0f0fcb3bd5bb8ead8ff179271",
+      "sha256": "944ed793e67c1ec01f821048d0bc0011c547ae6675d08331e0b71b3e6339df83"
+    },
+    {
+      "path": "src/controllers/DataController.py",
+      "blob": "228ec9f7abfd48fb09fd966d765fe13290699335",
+      "sha256": "10d2b3697a88d85ce61d95507826d9fb3fc140256f908d24e95dcf2f39a1e921"
+    },
+    {
+      "path": "src/controllers/NLPControllers.py",
+      "blob": "7088a1d681b19cbf3cb0ea9dedddc3a3833ceaa7",
+      "sha256": "1583d9148595324efd97580f81d58f6779d7fae2abcbac48e94dd186ebc80bb9"
+    },
+    {
+      "path": "src/controllers/ProcessController.py",
+      "blob": "dc994c2a35be404ee2098ad60ff423488c26d160",
+      "sha256": "1948efdba5ee209823cdcd33530cdff6c235930c32d43f6a60afb9bc377aa625"
+    },
+    {
+      "path": "src/controllers/ProjectController.py",
+      "blob": "4ea4bd569445dc1611cd03dff2e1e0f035854a8e",
+      "sha256": "746feb1b466fc77242fa20b5a5a8358abf0817418efa2c8577b8a3c00fc65680"
+    },
+    {
+      "path": "src/controllers/RagasEvalController.py",
+      "blob": "96ae720d6fba19e199f420c1cbf9c3547980c00a",
+      "sha256": "aea1bf15f13d21e43f00e46b37238c28eb7502bbb57106691ebac1e9ccfb385d"
+    },
+    {
+      "path": "src/controllers/RetrievalEvalController.py",
+      "blob": "61a14a2f3bdc2d657311e80ec621bb2f8c3b4626",
+      "sha256": "48efeebad61451320c5a5fe4dbc1c467d969d2db96b54db606d3b1e99c51ecf4"
+    },
+    {
+      "path": "src/controllers/__init__.py",
+      "blob": "95f4d474ed0266bcbcb8529824895ea3c3b2f872",
+      "sha256": "2bca5030697bcc68f74835e2b0557faf683abd08d7095c6064a6aa04f3d53187"
+    },
+    {
+      "path": "src/helpers/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/helpers/config.py",
+      "blob": "be89fcdadb590decabcc2dd52e559543d46c632f",
+      "sha256": "7ad48e38713bbd9c69aadf920e9e5e9ac3e054faeb432215cfcbf3bb6ed915f6"
+    },
+    {
+      "path": "src/main.py",
+      "blob": "aee2c87f5d96fe7327bc2c47ba842e87826fb9e8",
+      "sha256": "6c49799ac5b02fc557d996750e985d383591941ed93d54b498f3fe85c9ea44c6"
+    },
+    {
+      "path": "src/models/AssetModel.py",
+      "blob": "0e4ff0748ed9a7b74f808efbe260b75fc8c4a3c4",
+      "sha256": "ecc45fb59ddf0292c1fc4ba9d24f653fb9e63f92ab86cfb5f3ca805122596d56"
+    },
+    {
+      "path": "src/models/BaseDataModel.py",
+      "blob": "13d2cf1edf825f2397cbdaa6fc1f53f1833d9732",
+      "sha256": "36c96363e87128780c0925a75c56799b364d42f582fded9da0a1500ba07bc7ca"
+    },
+    {
+      "path": "src/models/ChunkModule.py",
+      "blob": "4be630c3943097fe1f19950a23ec2377601bacf8",
+      "sha256": "cd84829e14c1985655000d2699e94b1a07514ad32e0b54bbe08b808a77bca23a"
+    },
+    {
+      "path": "src/models/ProjectModel.py",
+      "blob": "f0e015d1b466362343f7011240241f3f6e35ba59",
+      "sha256": "801915905819c1f4ffec402f80df506f37eaee1ffeebd76e14e9a2b5994f128e"
+    },
+    {
+      "path": "src/models/__init__.py",
+      "blob": "c6e9eeed864d14a78f363bdacfabe19b7c1962e9",
+      "sha256": "371c0984c0776725ca027d9c2e3eedf531fe68ee094b96dea0167ec1f5fb6fc4"
+    },
+    {
+      "path": "src/models/db_schemes/__init__.py",
+      "blob": "21bb4bfd3d74121be1623a7f257dff8c49f2b7ca",
+      "sha256": "84472261b03c1191bc2e686507256cd581290b14539d83fccf915935869851d1"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/.gitignore",
+      "blob": "daa653ce4591e8105021837216fab63ced221efd",
+      "sha256": "91e6e909c6988f5ced15e45b2be3123a9dfacbeffbe781083f3c24d81069df12"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/alembic.ini.example",
+      "blob": "807ded2d51659e78e03f0078187d54724b7658d8",
+      "sha256": "1de444e5202747246718c3f80264c8fe64eabc697267869670771edb140050fd"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/alembic/README",
+      "blob": "98e4f9c44effe479ed38c66ba922e7bcc672916f",
+      "sha256": "31595cf53626af9ed16e15c44fa43183209cc163fbc3ebcb904b22ac436a8884"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/alembic/env.py",
+      "blob": "25f85842f5c72604b99b105b9cd9de24f23f6541",
+      "sha256": "2f33b17803a9540fe3cf2cde810359286fd8fd67edf0af02d5f3127106f5c41c"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/alembic/script.py.mako",
+      "blob": "11016301e749297acb67822efc7974ee53c905c6",
+      "sha256": "d38920781b4d31ae1c0a71bc09f41c2ade8feab9e5a087e3f30cb4bbf0c1c9d3"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/alembic/versions/dd0e08e48a18_initial_commit.py",
+      "blob": "892bcb826a80659055eb1eea25fd3f70a707688f",
+      "sha256": "5cf08cb9bd858918f940e65b041fe7a159ee5f0317b2cf110dd85a8352459603"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/schemes/__init__.py",
+      "blob": "80f31d37355d090c39abe7248d82dc1984752c92",
+      "sha256": "a42a6dd138315a1005513315fa4773efa0d71a08a8d57eab856590e42b86ef74"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/schemes/asset.py",
+      "blob": "b25c86dc22115f60412c529fdf2814935308e1e2",
+      "sha256": "a8fdc0bfaa35da0b136e92afd3f508c3f3943fb8894bf5013fcc4c895122f9a6"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/schemes/data_chunk.py",
+      "blob": "536b9fb204f246090d39a46b4d57b1f80bed0a0f",
+      "sha256": "e6fc84d046364bd19b5dd8db8fcc7e4629f4f2e2ce33a5d2d290ae7657e8f40d"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/schemes/project.py",
+      "blob": "5f0a8fa558334648aa2099fade98783b38b53a61",
+      "sha256": "59af01a9c058952d1f14fd4f78a430b77772c4c7dfe275048e0656e062163aed"
+    },
+    {
+      "path": "src/models/db_schemes/minirag/schemes/rag_base.py",
+      "blob": "21df864ab1d82c4ca208659b59abe96585c48637",
+      "sha256": "02f314a21928055b16497e72bf6baf7d150015291a2e6c2a202f7fb6922416e9"
+    },
+    {
+      "path": "src/models/enums/AssetTypeEnum.py",
+      "blob": "b42366ad009f063fce3d26cf40d0646588ad5054",
+      "sha256": "282d1810bd9d5e441fcf52d5feccac88f57a5ad0a5b536b6cfbbcf4166bf9160"
+    },
+    {
+      "path": "src/models/enums/DataBaseEnum.py",
+      "blob": "26f403dc86af1dd83c3fb55b44964cd93b9c886c",
+      "sha256": "c6b924212bb5d9ddc4c56f310ac47c82a1ff2a51cb42ccae2e2e55985e11cac3"
+    },
+    {
+      "path": "src/models/enums/ProcessingEnum.py",
+      "blob": "cbc59cc8603adbf8d427bb26e03123deb4dc11fc",
+      "sha256": "c0d674d2a7808641b7cb1d259112d8b1b4591c3901f3ab6dc7568715aaa2a5dc"
+    },
+    {
+      "path": "src/models/enums/ResponseEnum.py",
+      "blob": "24587c61efcfaf7c950696288fac419fefc499b6",
+      "sha256": "bc9c5abec931954c786c115392f87973a7db936b8a58b03731efbe2547f57256"
+    },
+    {
+      "path": "src/models/enums/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/parsed_dump.txt",
+      "blob": "acde404b9f131e95f198a7c307b989696feb6c34",
+      "sha256": "6eb27e62df8d66590d7ed14164fc3730f074c55998d3196ed9745dd389996b1a"
+    },
+    {
+      "path": "src/requirements.txt",
+      "blob": "206513e21c22991f65a89a6c4304c3b4942be184",
+      "sha256": "aa476ee364972653a2282d40b9db126b6bbe65c1840664b83b54a79ba3dd5a94"
+    },
+    {
+      "path": "src/routes/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/routes/base.py",
+      "blob": "7f69d591da1d98201844c3b5a34f7ef27c3f6c86",
+      "sha256": "209868535db2a56edb0c0d13d705e9ac941244de62d1868618abbbf78c978fa5"
+    },
+    {
+      "path": "src/routes/data.py",
+      "blob": "77ad27fac52970eddca162a453a2278cc2c38ac4",
+      "sha256": "3b62350d66915de8d5a95c3796f518c75840731e07677b42649d05dfa8a3b3c9"
+    },
+    {
+      "path": "src/routes/nlp.py",
+      "blob": "ce7e1e7b3ffad6c114c00e65bb092b1839f72d0b",
+      "sha256": "13fae79bf29ef8094145dceade7d7f22b682b579095e3ce84d6e0637d82092a3"
+    },
+    {
+      "path": "src/routes/ragas.py",
+      "blob": "a28c150372b03883808beb68952e8de1f528796b",
+      "sha256": "4c18af389d63259abffde33b2627b0cf5b6a4efc0adab8e3a9f9c2ac9b9ee7fe"
+    },
+    {
+      "path": "src/routes/schemas/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/routes/schemas/data.py",
+      "blob": "394965f4380c1ef7efe1c926365c29406bfb06e5",
+      "sha256": "ac5bb719e4acd1f5ce15a67460b14f11d718e1101a2aed50329fa0752a507ef5"
+    },
+    {
+      "path": "src/routes/schemas/nlp.py",
+      "blob": "19fbcc96f0932c5b016bf080d2acd9d5a830709f",
+      "sha256": "0db4a7b1f93b307cd3a81e750c1ab47aa4c522aeffba34a89e4746f43dbcb658"
+    },
+    {
+      "path": "src/routes/schemas/ragas.py",
+      "blob": "c782818058e0cbe765a0db6ff31da0f031324aca",
+      "sha256": "8abdc4675b4a66b7cb3ac32d4d9c187bf55d18cfe3b0146eecd8f092519dc14f"
+    },
+    {
+      "path": "src/run_ragas.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/stores/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/stores/llm/LLMEnum.py",
+      "blob": "f48e9037384520866946b204044ed4d7022cfebe",
+      "sha256": "ffa150f67f9cb8d5ecc230953d19ab3422340163fddbe6cc5e209cad801b01cc"
+    },
+    {
+      "path": "src/stores/llm/LLMInterface.py",
+      "blob": "569041340a3c9a239645519ced2f37e6c093157a",
+      "sha256": "c04cc0d60d4094f6af352a2c9aed9ff094be647b1d8a9af471a12b2e973a99cc"
+    },
+    {
+      "path": "src/stores/llm/LLMProviderFactory.py",
+      "blob": "9ced48adaacdf45a63bea1eb0388af98ad4d107b",
+      "sha256": "b1dbb312a69ce8d7a46b88bcf4aa3d81edb9ccaf3246e1e8ac7a420b5f5d92c0"
+    },
+    {
+      "path": "src/stores/llm/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/stores/llm/providers/CoHereProvider.py",
+      "blob": "507ae9500c19b90cd8c989ff195e5e40d26ae458",
+      "sha256": "3bff1cfaefbf0e7b65820841a1ee1cc3cb6700d7028513d73b7c8b71791bb6c7"
+    },
+    {
+      "path": "src/stores/llm/providers/OPENAIProvider.py",
+      "blob": "66ea3bf8862a1ebdf523245831b473403fc945f9",
+      "sha256": "b6ed3349b3c2f0ee5a579b99fa485478e10ed8f2e0f18a0e71747930163d98eb"
+    },
+    {
+      "path": "src/stores/llm/providers/__init__.py",
+      "blob": "9adda862e1a0de941f2bc62d1c42676528fc2510",
+      "sha256": "fd360f6265cc53a24c9e36cc86291659c4736d030465e25e9ef71f910784fd65"
+    },
+    {
+      "path": "src/stores/llm/templates/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/stores/llm/templates/locales/ar/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/stores/llm/templates/locales/ar/rag.py",
+      "blob": "9572e208f9e998da6626c377718ec7ce110c780c",
+      "sha256": "adc08668d32f868c0e16d7b5d43f183970caeb682ca82c91f5654b5d104f5caf"
+    },
+    {
+      "path": "src/stores/llm/templates/locales/en/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/stores/llm/templates/locales/en/rag.py",
+      "blob": "6c17ceb530d541e1c66131072c9e7f134b51e3e6",
+      "sha256": "8285793fb7aae464289126d1564c033f2889669af108c11632f5959dc9ee148e"
+    },
+    {
+      "path": "src/stores/llm/templates/template_parser.py",
+      "blob": "fe81aff5e719b91ad9664747bf172992f0126dad",
+      "sha256": "590fa1691f89df0a74659f9495f2b90a61900540acf7bab79d61d90d93edc8be"
+    },
+    {
+      "path": "src/stores/processing/ProcessingInterface.py",
+      "blob": "bdff86266ae32e541e7a6fab4f6af50932ca5480",
+      "sha256": "5daaa9ba8bd87615f919c611b624d4cae3e5ae4c1b5a8739e81ccbae97ec51c3"
+    },
+    {
+      "path": "src/stores/processing/ProcessingProviderFactory.py",
+      "blob": "1f489140a2701727a084b3a1c0a3a25557938c46",
+      "sha256": "6758c18b5157e4003f5ba1d42b621386baf9b140c2dfc3ee39e8d70eee350277"
+    },
+    {
+      "path": "src/stores/processing/__init__.py",
+      "blob": "6b816bc7984e2ce63ce4730b58deae263b17b05e",
+      "sha256": "4018bbcfc0c92940f6a16eea3075a24883f96cf3fbf0f683e5e26b64bdbea2c9"
+    },
+    {
+      "path": "src/stores/processing/providers/ImageProcessor.py",
+      "blob": "a7ac4397dfc29edecec967f4f7bedf0480bad2d2",
+      "sha256": "3235ab7cbfbec9fc25152cbabad95f1b2ac38938f612686b725dd622950f983f"
+    },
+    {
+      "path": "src/stores/processing/providers/PDFProcessor.py",
+      "blob": "1ecdd0ea73a5847e40058bbf3f75956f8411c32c",
+      "sha256": "369db553b5d20196459143f4d3eb78208cd5730f336e7eb006d185183cfcc100"
+    },
+    {
+      "path": "src/stores/processing/providers/TableProcessor.py",
+      "blob": "a7d6d8c075083449ecffd693e0764cca5585269f",
+      "sha256": "b7b35cfc7e93d86d661847bc1d393eb51b6f4e97a9c0f53323ab9468fe307631"
+    },
+    {
+      "path": "src/stores/processing/providers/TextProcessor.py",
+      "blob": "8ba5aba36ac0c5aaf06770d59ccdab396ea37617",
+      "sha256": "a3aaa45efccf3b20dc9062a91663c0e056878b86cd850ee98b96045c66903b5b"
+    },
+    {
+      "path": "src/stores/processing/providers/__init__.py",
+      "blob": "74019ddbf2a24c1b16412e856e46a9164dc64828",
+      "sha256": "94f926b867d7c4a7d38bff8fb50eaacc3403b4baadec0cdbfeeadb89979878ac"
+    },
+    {
+      "path": "src/stores/vectoredb/VectorDBEnum.py",
+      "blob": "3e873a40e633e7fde2bd3347d63830aa77ee9b07",
+      "sha256": "0b7dca1728ed707a4373f9ed1b375d805bb2a33494606d53cefe617a78aed089"
+    },
+    {
+      "path": "src/stores/vectoredb/VectorDBInterface.py",
+      "blob": "42fa35c744fbe02edf453d63e0ecfb5ecb38e88f",
+      "sha256": "1d7f7d68fdf9db8fc1e6196db76eb0c6443bffc6980c10ae5d1f930b563b05e1"
+    },
+    {
+      "path": "src/stores/vectoredb/VectorDBProviderFactory.py",
+      "blob": "5a91bc1c5d609d3a2e0e27ce6ae6c21d28bebc5a",
+      "sha256": "cb4849f4e3cc3189a904c11b8a705f56afef3772c0471831a806734809ee23cd"
+    },
+    {
+      "path": "src/stores/vectoredb/providers/PGVectorDB.py",
+      "blob": "ad257178d39a6c85bf8f7968143ba80f9c68eadb",
+      "sha256": "ef66a5f530e549a959bfab876b7e987d796419f43ec02bb4d07eb65c25b3a1d4"
+    },
+    {
+      "path": "src/stores/vectoredb/providers/QdrantDB.py",
+      "blob": "706514a991d34bf179bec13e8ba50c57a4e4c08c",
+      "sha256": "da44aea231177fedb632e95f5051ba09b660bd7b1542e3dfd6ae31505e404efd"
+    },
+    {
+      "path": "src/stores/vectoredb/providers/__init__.py",
+      "blob": "ba643c13f298ea96b370023c40e453e35aeae22e",
+      "sha256": "e6fb7c137aba94126e2156c09ef4f5cf68ae3d014cae4b5b5c4957446112812c"
+    },
+    {
+      "path": "src/tests/test_rag_parsing.py",
+      "blob": "231eeaa287ddac3e860517fad763a02423656d75",
+      "sha256": "69d081301887aa3d0af9a0978c8f16c66dedb023ad24807a04021ba54dcb9c52"
+    },
+    {
+      "path": "src/utils/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/utils/metrics.py",
+      "blob": "dae32174c9d50e761bfdf0be8e19ad9df103f1d7",
+      "sha256": "1142d0dddc32a0dca347e6b4ddab6aa357dd99bdd9b527994b1cbe99c70a81cb"
+    }
+  ]
+}

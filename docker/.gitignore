@@ -1,0 +1,10 @@
+# Ignore all environment files
+env/.env*
+
+# Keep example environment files
+!env/.env.example*
+
+# Ignore Alembic config
+alembic.ini
+
+rag.service
