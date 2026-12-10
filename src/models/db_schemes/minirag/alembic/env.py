@@ -2,12 +2,17 @@ from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
-from schemes import SQLAlchemyBase
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from models.db_schemes.minirag.schemes import SQLAlchemyBase
+from helpers.config import get_config
 from alembic import context
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+config.set_main_option("sqlalchemy.url", get_config().postgres_url("postgresql+psycopg2").render_as_string(hide_password=False).replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

@@ -1,3 +1,5 @@
+from typing import Annotated
+from fastapi import Path as PathParameter
 from fastapi import APIRouter, Depends, status, Request
 from fastapi.responses import JSONResponse
 from models.ProjectModel import ProjectModel
@@ -17,12 +19,12 @@ nlp_router = APIRouter(
 )
 
 @nlp_router.post("/index/push/{project_id}")
-async def index_project(request: Request, project_id: int, push_request: NLPPushRequest):
+async def index_project(request: Request, project_id: Annotated[int, PathParameter(gt=0)], push_request: NLPPushRequest):
 
     project_model = await ProjectModel.create_instance(db_client=request.app.db_client)
     project = await project_model.get_project_or_create_one(project_id=project_id)
     chunk_model =await ChnukModel.create_instance(db_client=request.app.db_client)
-    
+
     if not project:
         return JSONResponse(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -30,8 +32,8 @@ async def index_project(request: Request, project_id: int, push_request: NLPPush
         )
 
     nlp_controller = NLPController(
-            request.app.vector_db_client, 
-            request.app.embedding_client, 
+            request.app.vector_db_client,
+            request.app.embedding_client,
             request.app.generation_client,
             request.app.template_parser
             )
@@ -43,8 +45,8 @@ async def index_project(request: Request, project_id: int, push_request: NLPPush
     #create collection if not existed
     collection_name = nlp_controller.create_collection_name(project_id=project.project_id)
     _ = await request.app.vector_db_client.create_collection(
-        collection_name=collection_name, 
-        embedding_size=request.app.embedding_client.embedding_size, 
+        collection_name=collection_name,
+        embedding_size=request.app.embedding_client.embedding_size,
         do_reset=push_request.do_reset)
 
     #setup progress bar for batchin
@@ -64,12 +66,12 @@ async def index_project(request: Request, project_id: int, push_request: NLPPush
         # chunk_ids = list(range(idx, idx+len(page_chunks)))
         chunk_ids = [chunk.data_chunk_id for chunk in page_chunks]
         idx += len(page_chunks)
-        
+
         is_inserted = await nlp_controller.index_to_vectordb(
-                project=project, 
-                chunks=page_chunks, 
+                project=project,
+                chunks=page_chunks,
                 chunk_ids=chunk_ids)
-        
+
         if not is_inserted:
             return JSONResponse(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -84,7 +86,7 @@ async def index_project(request: Request, project_id: int, push_request: NLPPush
     )
 
 @nlp_router.get("/index/info/{project_id}")
-async def get_index_info(request: Request, project_id: int):
+async def get_index_info(request: Request, project_id: Annotated[int, PathParameter(gt=0)]):
 
     project_model = await ProjectModel.create_instance(db_client=request.app.db_client)
     project = await project_model.get_project_or_create_one(project_id=project_id)
@@ -96,8 +98,8 @@ async def get_index_info(request: Request, project_id: int):
         )
 
     nlp_controller = NLPController(
-            request.app.vector_db_client, 
-            request.app.embedding_client, 
+            request.app.vector_db_client,
+            request.app.embedding_client,
             request.app.generation_client,
             request.app.template_parser
 
@@ -109,8 +111,9 @@ async def get_index_info(request: Request, project_id: int):
                 "collection_information":collection_information},
     )
 
-@nlp_router.get("/index/search/{project_id}")
-async def search_project(request: Request, project_id: int, search_request:SearchRequest):
+@nlp_router.get("/index/search/{project_id}", deprecated=True)
+@nlp_router.post("/index/search/{project_id}")
+async def search_project(request: Request, project_id: Annotated[int, PathParameter(gt=0)], search_request:SearchRequest):
 
     project_model = await ProjectModel.create_instance(db_client=request.app.db_client)
     project = await project_model.get_project_or_create_one(project_id=project_id)
@@ -122,8 +125,8 @@ async def search_project(request: Request, project_id: int, search_request:Searc
         )
 
     nlp_controller = NLPController(
-            request.app.vector_db_client, 
-            request.app.embedding_client, 
+            request.app.vector_db_client,
+            request.app.embedding_client,
             request.app.generation_client,
             request.app.template_parser
             )
@@ -140,11 +143,11 @@ async def search_project(request: Request, project_id: int, search_request:Searc
 
 
 @nlp_router.post("/index/answer/{project_id}")
-async def answer_rag(request: Request, project_id: int, search_request:SearchRequest):
+async def answer_rag(request: Request, project_id: Annotated[int, PathParameter(gt=0)], search_request:SearchRequest):
 
     project_model = await ProjectModel.create_instance(db_client=request.app.db_client)
     project = await project_model.get_project_or_create_one(project_id=project_id)
-    
+
     if not project:
         return JSONResponse(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -152,22 +155,22 @@ async def answer_rag(request: Request, project_id: int, search_request:SearchReq
         )
 
     nlp_controller = NLPController(
-            request.app.vector_db_client, 
-            request.app.embedding_client, 
+            request.app.vector_db_client,
+            request.app.embedding_client,
             request.app.generation_client,
             request.app.template_parser
             )
-    
+
     result, full_prompt, chat_history, _ =await nlp_controller.answer_rag_question(
-        project=project, 
-        query=search_request.text, 
+        project=project,
+        query=search_request.text,
         limit=search_request.limit)
 
     if not result:
         return JSONResponse(content={"message":ResponseSignal.RAG_RESPONSE_GENERATED_FAILED.value})
-    
+
     return JSONResponse(content={
         "message":ResponseSignal.RAG_RESPONSE_GENERATED_SUCCESSFULLY.value,
-        "result":result, 
-        "full_prompt":full_prompt, 
+        "result":result,
+        "full_prompt":full_prompt,
         "chat_history":chat_history})

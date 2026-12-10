@@ -36,7 +36,7 @@ class ProjectModel(BaseDataModel):
         # #exclude_none=True → drops _id: None when id isn't set, so MongoDB generates a real ObjectId
         # project.project_id = result.inserted_id # copy it back onto  Python object
 
-        # return project 
+        # return project
 
 
         async with self.db_client() as session:
@@ -60,7 +60,7 @@ class ProjectModel(BaseDataModel):
                     return project
                 else:
                     return project
-                
+
 
     async def get_all_projects(self, page:int=1, page_size:int=10):
         ## pagination: it is a technique to divide the data into pages and retrieve them one by one
@@ -72,11 +72,11 @@ class ProjectModel(BaseDataModel):
                 if total_documents % page_size > 0:
                     total_pages += 1
                 query = select(Project).offset((page-1)*page_size).limit(page_size)
-                projects = await session.execute(query).scalars().all()
+                projects = (await session.execute(query)).scalars().all()
 
                 return projects, total_pages
-            
 
-        
 
-    
+
+
+

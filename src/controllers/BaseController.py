@@ -7,9 +7,9 @@ class BaseController:
     def __init__(self):
         self.config = get_config()
         self.base_dir = os.path.dirname(os.path.dirname(__file__))  # Get the base directory of the project
-        self.files_dir = os.path.join(self.base_dir, "assets/files")  # Directory to store uploaded files
+        self.files_dir = os.path.join(str(self.config.DATA_DIR), "files")  # Directory to store uploaded files
 
-        self.databse_dir = os.path.join(self.base_dir, "assets/database")
+        self.databse_dir = os.path.join(str(self.config.DATA_DIR), "database")
 
     def generate_random_string(self, length=12):
         """Generate a random string of fixed length."""

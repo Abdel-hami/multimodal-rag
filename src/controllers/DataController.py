@@ -12,6 +12,8 @@ class DataController(BaseController):
         self.scale_mb = 1024 * 1024  # Scale factor for MB to bytes
 
     def validatefile(self, file: UploadFile):
+        if not file.filename:
+            return False, ResponseSignal.FILE_TYPE_NOT_SUPPORTED.value
         # Implement your file validation logic here
         file_extension = os.path.splitext(file.filename or "")[-1].lower()
         allowed_extensions = {item.value for item in ProcessingEnum}

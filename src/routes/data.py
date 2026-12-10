@@ -1,3 +1,5 @@
+from typing import Annotated
+from fastapi import Path as PathParameter
 ## it is not just another simple rag project
 from fastapi import APIRouter, Depends, UploadFile, status, Request
 from fastapi.responses import JSONResponse
@@ -26,7 +28,7 @@ data_router = APIRouter(
 
 
 @data_router.post("/upload/{project_id}") ## project_id is a path parameter
-async def upload_file(request: Request, project_id: int, file: UploadFile, config: Config = Depends(get_config)):
+async def upload_file(request: Request, project_id: Annotated[int, PathParameter(gt=0)], file: UploadFile, config: Config = Depends(get_config)):
 
     project_model = await ProjectModel.create_instance(db_client=request.app.db_client)
 
@@ -77,13 +79,13 @@ async def upload_file(request: Request, project_id: int, file: UploadFile, confi
 
 
 @data_router.post("/process/{project_id}")
-async def process_file(request: Request, project_id: int, process_request: ProcessRequest, ):
+async def process_file(request: Request, project_id: Annotated[int, PathParameter(gt=0)], process_request: ProcessRequest, ):
 
     chnk_size = process_request.chunk_size
     overlap_size = process_request.overlap_size
     do_reset = process_request.do_reset
 
-    
+
     project_model = await ProjectModel.create_instance(db_client=request.app.db_client)
     project = await project_model.get_project_or_create_one(project_id)
 
@@ -121,7 +123,7 @@ async def process_file(request: Request, project_id: int, process_request: Proce
         )
 
     chunk_model =await ChnukModel.create_instance(db_client=request.app.db_client)
-    
+
     if do_reset==1:
         # delete collection from vector db
         collection_name = nlp_controller.create_collection_name(project_id=project.project_id)
@@ -129,16 +131,24 @@ async def process_file(request: Request, project_id: int, process_request: Proce
 
         # delete associated chunks from database
         _ = await chunk_model.delete_chunk_by_project_id(project.project_id)
-    
+
     process_controller = ProcessController(project_id)
     inserted_chunks = 0
+    num_files = 0
+    failed_files = []
 
 
     for asset_id,file_id in project_file_ids.items():
-        file_content = process_controller.get_file_content(file_id)
+        try:
+            file_content = process_controller.get_file_content(file_id)
+        except Exception:
+            logger.exception("Document extraction failed for %s", file_id)
+            failed_files.append(file_id)
+            continue
 
         if not file_content:
             logger.error(f"An error occurred while processing the file: {file_id}")
+            failed_files.append(file_id)
             continue
 
 
@@ -160,13 +170,16 @@ async def process_file(request: Request, project_id: int, process_request: Proce
             )
             for i, chunk in enumerate(chunks)
         ]
-        print(f"file_chunks_recoreds: {[chunk.__dict__ for chunk in file_chunks_recoreds]}")
         inserted_chunks += await chunk_model.insert_many_chunks(file_chunks_recoreds)
-        num_files = len(project_file_ids)
+        num_files += 1
+
+    if not num_files:
+        return JSONResponse(status_code=400, content={"message": ResponseSignal.PROCESSING_FAILED.value, "failed_files": failed_files})
 
     return JSONResponse(
         status_code=status.HTTP_200_OK,
         content={"message": ResponseSignal.PROCESSING_SUCCESSFULLY.value,
                 "inserted_chunks": inserted_chunks,
-                "num_files": num_files},
+                "num_files": num_files,
+                "failed_files": failed_files},
     )

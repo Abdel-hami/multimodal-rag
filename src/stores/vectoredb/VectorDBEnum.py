@@ -16,10 +16,10 @@ class PgVectorTableSchemeEnums(Enum):
     METADATA = "metadata"
     TSV = "tsv"
     _PREFIX = "pgvector"
-    
+
 class PgVectorDistanceMethodEnums(Enum):
     COSINE = "vector_cosine_ops"
-    DOT = "vector_12_ops"
+    DOT = "vector_ip_ops"
 
 class PgVectorIndexingTypeEnums(Enum):
     HNSW = "hnsw"

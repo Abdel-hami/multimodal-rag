@@ -1,5 +1,4 @@
 from helpers.config import get_config
-setting = get_config()
 from datasets import Dataset
 from ragas import aevaluate
 from ragas.metrics import (
@@ -43,7 +42,7 @@ class RagasEvalController:
                 model="llama-3.3-70b-versatile",
                 temperature=0,
             )
-        
+
         elif provider == "mistral":
             model = ChatMistralAI(
                 model="mistral-small-2603",
@@ -63,7 +62,7 @@ class RagasEvalController:
             raise ValueError(f"No llm provider configured for {provider}")
 
         return LangchainLLMWrapper(model)
-    
+
     def get_embedding_client(self, provider:str):
         provider = provider.lower()
 
@@ -129,7 +128,7 @@ class RagasEvalController:
             if rel:
                 return 1.0 / i
         return 0.0
-    # relevance here is 
+    # relevance here is
 
     # Mean Reciprocal Rank (MRR)
     def mean_reciprocal_rank(self, all_relevance: Iterable[Sequence[int]]) -> float:

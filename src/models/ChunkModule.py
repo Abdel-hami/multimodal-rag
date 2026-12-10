@@ -1,7 +1,6 @@
 from models.db_schemes import DataChunk
 from models.BaseDataModel import BaseDataModel
 from models import DataBaseEnum
-from pymongo import InsertOne
 from sqlalchemy import select, delete, func
 
 class ChnukModel(BaseDataModel):
@@ -25,7 +24,7 @@ class ChnukModel(BaseDataModel):
 
     async def get_chunk(self, chunk_id: str):
         async with self.db_client() as session:
-            result = await session.execute(select(DataChunk).where(DataChunk.chunk_id == chunk_id))
+            result = await session.execute(select(DataChunk).where(DataChunk.data_chunk_id == chunk_id))
             chunk = result.scalar_one_or_none()
             if chunk is None:
                 return None

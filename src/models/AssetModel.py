@@ -1,7 +1,6 @@
 from models.db_schemes import Asset
 from models.BaseDataModel import BaseDataModel
 from models import DataBaseEnum
-from bson import ObjectId
 from sqlalchemy import select
 
 class AssetModel(BaseDataModel):
@@ -43,4 +42,4 @@ class AssetModel(BaseDataModel):
     async def get_project_record(self, project_id: str, asset_name: str):
         return await self.get_asset_record(project_id=project_id, asset_name=asset_name)
 
-    
+

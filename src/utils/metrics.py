@@ -7,7 +7,7 @@ import time
 REQUEST_COUNT = Counter('http_requests_total', 'Total HTTP Requests', ['method', 'endpoint', 'status'])
 REQUEST_LATENCY = Histogram('http_request_duration_seconds', 'HTTP Request Latency', ['method', 'endpoint'])
 
-class PrometheusMiddleware(BaseHTTPMiddleware): 
+class PrometheusMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
 
         start_time = time.time()
@@ -23,7 +23,7 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
         REQUEST_COUNT.labels(method=request.method, endpoint=endpoint, status=response.status_code).inc()
 
         return response
-    
+
 def setup_metrics(app: FastAPI):
     """
     Setup Prometheus metrics middleware and endpoint
@@ -31,6 +31,7 @@ def setup_metrics(app: FastAPI):
     # Add Prometheus middleware
     app.add_middleware(PrometheusMiddleware)
 
+    @app.get("/metrics", include_in_schema=False)
     @app.get("/TrhBVe_m5gg2002_E5VVqS", include_in_schema=False)
     def metrics():
         return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)

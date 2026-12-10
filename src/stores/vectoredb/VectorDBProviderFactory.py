@@ -12,7 +12,7 @@ class VectorDBProviderFactory():
 
     def create(self, provider: str):
         if provider == VectorDBEnum.QDRANT.value:
-            return QdrantDB(db_client=self.base_controller.get_db_path(self.config.VECTOR_DB_PATH), distance_method=self.config.VECTOR_DB_DISTANCE_METHOD)
+            return QdrantDB(db_client=self.base_controller.get_db_path(self.config.VECTOR_DB_PATH), distance_method=self.config.VECTOR_DB_DISTANCE_METHOD, default_vector_size=self.config.EMBEDDING_MODEL_SIZE)
         if provider == VectorDBEnum.PGVECTOR.value:
             return PGVectorDB(db_client=self.db_client, distance_method=self.config.VECTOR_DB_DISTANCE_METHOD, default_vector_size=self.config.EMBEDDING_MODEL_SIZE, default_index_threshold=self.config.DEFAULT_PGVECTOR_INDEX_THRESHOLD)
-        return None
+        raise ValueError(f"Unsupported vector database: {provider}")

@@ -1,0 +1,54 @@
+services:
+  pgvector:
+    environment:
+      POSTGRES_USER: rag_test
+      POSTGRES_PASSWORD: rag-test-only-password
+      POSTGRES_DB: multimodal_rag_test
+    ports: !reset []
+  fastapi:
+    environment:
+      POSTGRES_USERNAME: rag_test
+      POSTGRES_PASSWORD: rag-test-only-password
+      POSTGRES_MAIN_DATABASE: multimodal_rag_test
+      OPENAI_API_KEY: test-only-no-external-provider
+      OPENAI_API_URL: http://mock-llm:8080/v1
+      GENERATION_BACKEND: openai
+      EMBEDDING_BACKEND: openai
+      EMBEDDING_MODEL_SIZE: 8
+      DEFAULT_PGVECTOR_INDEX_THRESHOLD: 1
+    ports: !reset []
+    depends_on:
+      mock-llm:
+        condition: service_healthy
+  mock-llm:
+    build:
+      context: ..
+      dockerfile: docker/rag/Dockerfile
+      target: test
+    entrypoint: ["uvicorn", "tests.mock_openai:app", "--host", "0.0.0.0", "--port", "8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  tests:
+    build:
+      context: ..
+      dockerfile: docker/rag/Dockerfile
+      target: test
+    entrypoint: ["pytest"]
+    command: ["-q", "-ra", "--junitxml=/test-results/pytest.xml"]
+    volumes:
+      - ../.test-artifacts:/test-results
+    environment:
+      RAG_API_URL: http://fastapi:8000
+      POSTGRES_HOST: pgvector
+      POSTGRES_PORT: 5432
+      POSTGRES_USERNAME: rag_test
+      POSTGRES_PASSWORD: rag-test-only-password
+      POSTGRES_MAIN_DATABASE: multimodal_rag_test
+      OPENAI_API_KEY: test-only-no-external-provider
+      DATA_DIR: /tmp/rag-unit-data
+    depends_on:
+      fastapi:
+        condition: service_healthy

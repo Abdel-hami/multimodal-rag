@@ -27,6 +27,8 @@ class QdrantDB(VectorDBInterface):
         self.client = QdrantClient(path=self.db_client)
 
     async def disconnect(self):
+        if self.client is not None:
+            self.client.close()
         self.client = None
 
     async def is_collection_existed(self, collection_name: str) -> bool:
@@ -36,46 +38,46 @@ class QdrantDB(VectorDBInterface):
         return self.client.get_collections()
 
     async def get_collection_info(self, collection_name: str) -> dict:
-        if not self.is_collection_existed(collection_name=collection_name):
+        if not await self.is_collection_existed(collection_name=collection_name):
             self.logger.error(f"Collection {collection_name} does not exist")
             return None
         return self.client.get_collection(collection_name=collection_name)
 
     async def delete_collection(self, collection_name: str):
-        if self.is_collection_existed(collection_name=collection_name):
+        if await self.is_collection_existed(collection_name=collection_name):
             return self.client.delete_collection(collection_name=collection_name)
         return False
-    
-    async def create_collection(self, collection_name: str, 
+
+    async def create_collection(self, collection_name: str,
                                     embedding_size: int,
                                     do_reset: bool = False):
         if do_reset:
-            self.delete_collection(collection_name=collection_name)
+            await self.delete_collection(collection_name=collection_name)
 
-        if not self.is_collection_existed(collection_name=collection_name):
+        if not await self.is_collection_existed(collection_name=collection_name):
             self.logger.info(f"Creating collection {collection_name} with embedding size {embedding_size} and distance method {self.distance_method}")
             try:
                 _ = self.client.create_collection(
-                            collection_name=collection_name, 
+                            collection_name=collection_name,
                             vectors_config=models.VectorParams(
-                                size=embedding_size, 
+                                size=embedding_size,
                                 distance=self.distance_method))
             except Exception as e:
                 self.logger.error(f"Error creating collection: {e}")
                 return False
-        
+
         return True
 
 
     async def insert_one(self, collection_name: str, text: str, vector: list,
-                             metadata: dict = None, 
+                             metadata: dict = None,
                              record_id: str = None):
-            if not self.is_collection_existed(collection_name=collection_name):
+            if not await self.is_collection_existed(collection_name=collection_name):
                 self.logger.error(f"Collection {collection_name} does not exist")
                 return False
             try:
                 _ = self.client.upload_points(
-                    collection = collection_name,
+                    collection_name = collection_name,
                     points = [
                         models.PointStruct(
                             id = record_id,
@@ -93,8 +95,8 @@ class QdrantDB(VectorDBInterface):
 
             return True
 
-    async def insert_many(self, collection_name: str, texts: list, 
-                              vectors: list, metadata: list = None, 
+    async def insert_many(self, collection_name: str, texts: list,
+                              vectors: list, metadata: list = None,
                               record_ids: list = None, batch_size: int = 50):
 
         if not metadata:
@@ -103,7 +105,7 @@ class QdrantDB(VectorDBInterface):
         if not record_ids:
             record_ids = [None] * len(texts)
 
-        if not self.is_collection_existed(collection_name=collection_name):
+        if not await self.is_collection_existed(collection_name=collection_name):
             return False
         for i in range(0, len(texts), batch_size):
 
@@ -135,10 +137,10 @@ class QdrantDB(VectorDBInterface):
                 self.logger.error(f"Error uploading points: {e}")
                 return False
 
-        
-            
+
+
             # _ = self.client.upload_points(
-            #     collection = collection_name,
+            #     collection_name = collection_name,
             #     points = [
             #         models.PointStruct(
             #             id = record_id,
@@ -155,14 +157,16 @@ class QdrantDB(VectorDBInterface):
         return True
 
     async def search_by_vector(self, collection_name: str, vector: list, limit: int)->List[RetrievedDocument] :
+        if not await self.is_collection_existed(collection_name):
+            return []
         records = self.client.query_points(
             collection_name = collection_name,
             query = vector,
             limit = limit
         ).points
         if not records:
-            return None
-        
+            return []
+
         return [
             RetrievedDocument(
                 text = record.payload["text"],

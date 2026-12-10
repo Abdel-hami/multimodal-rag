@@ -1,12 +1,5 @@
-#!/bin/bash
-
-set -e 
-# run database migrations
-echo "runing databse migrations..."
-cd /app/models/db_schemes/minirag/
-alembic upgrade head
+#!/bin/sh
+set -eu
 cd /app
-# start the application
-echo "starting the application..."
+alembic -c /app/alembic.ini upgrade head
 exec "$@"
-

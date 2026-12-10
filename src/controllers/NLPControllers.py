@@ -30,7 +30,7 @@ class NLPController(BaseController):
             json.dumps(
                 collection_infos, default=lambda x:x.__dict__
             )
-            
+
         )
 
     async def index_to_vectordb(self, project:Project, chunks:list[DataChunk],chunk_ids:list, do_reset:bool=False):
@@ -44,27 +44,35 @@ class NLPController(BaseController):
         vectors = self.embedding_client.embed_text(text=texts , document_type=CohereInputType.SEARCH_DOCUMENT.value)
 
 
+        if not vectors or len(vectors) != len(texts):
+            return False
+        if any(len(vector) != self.embedding_client.embedding_size for vector in vectors):
+            raise ValueError("Embedding dimensions do not match EMBEDDING_MODEL_SIZE")
+
         #create collection if not existed
         _ = await self.vectordb_client.create_collection(
-            collection_name=collection_name, 
-            embedding_size=self.embedding_client.embedding_size, 
+            collection_name=collection_name,
+            embedding_size=self.embedding_client.embedding_size,
             do_reset=do_reset)
 
         #insert
-        _ = await self.vectordb_client.insert_many(
+        inserted = await self.vectordb_client.insert_many(
             collection_name=collection_name,
-            texts=texts, 
+            texts=texts,
             vectors=vectors,
             metadata=metadata,
             record_ids=chunk_ids
             )
-        
-        return True
+
+        return bool(inserted)
 
 
     async def search_vectordb_collection(self,project:Project, text:str, limit:int=5):
         #1- get collection name
         collection_name = self.create_collection_name(project_id=project.project_id)
+
+        if not await self.vectordb_client.is_collection_existed(collection_name):
+            return []
 
         query_vector = None
 
@@ -72,30 +80,32 @@ class NLPController(BaseController):
         vectors = self.embedding_client.embed_text(text=text, document_type=CohereInputType.SEARCH_QUERY.value)
 
         if not vectors or len(vectors) == 0:
-            return False
+            return []
 
         if isinstance(vectors, list) and len(vectors) > 0:
             query_vector = vectors[0]
         if not query_vector:
-            return False
+            return []
 
-        #3- semantic search in vector db        
+        #3- semantic search in vector db
         results = await self.vectordb_client.search_by_vector(collection_name=collection_name, vector=query_vector, limit=limit)
 
         if not results:
-            return False
+            return []
 
 
-        return results
+        return results or []
         # return json.loads(
         #     json.dumps(
         #         results, default=lambda x:x.__dict__
         #     )
         # )
-    
+
     async def search_by_keyword(self,project:Project, text:str, limit:int):
         collection_name = self.create_collection_name(project_id=project.project_id)
 
+        if not await self.vectordb_client.is_collection_existed(collection_name):
+            return []
         results = await self.vectordb_client.search_by_keyword(collection_name, text, limit)
 
         if not results:
@@ -145,24 +155,26 @@ class NLPController(BaseController):
         ]
 
     async def hybrid_search(self, project: Project, text: str, limit: int = 5):
+        if not callable(getattr(self.vectordb_client, "search_by_keyword", None)):
+            return await self.search_vectordb_collection(project=project, text=text, limit=limit)
         # condidat_limit = limit * limit
         semantic_results, keyword_results = await asyncio.gather(
             self.search_vectordb_collection(project=project, text=text, limit=limit),
             self.search_by_keyword(project=project, text=text, limit=limit)
         )
 
-        return self.reciprocal_rank_fusion(semantic_results, keyword_results)
+        return self.reciprocal_rank_fusion(semantic_results or [], keyword_results or [], limit=limit)
 
 
     async def answer_rag_question(self,project:Project, query:str, limit:int=2):
         retrieved_results = await self.hybrid_search(project=project, text=query, limit=limit)
         # print(retrieved_results)
         if not retrieved_results:
-            return "no retrieved results"
+            return None, "", [], []
 
         system_prompt = self.template_parser.get_template("rag", "system_prompt")
 
-        
+
         document_prompt = "\n".join([
             self.template_parser.get_template("rag", "document_prompt", {
                 "doc_num":id+1,

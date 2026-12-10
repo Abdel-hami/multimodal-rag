@@ -1,0 +1,8 @@
+-r requirements.txt
+langchain==1.3.14
+# Keep the original Community pin; 0.4.2 removes a module imported by RAGAS 0.4.3.
+langchain-community==0.4.1
+langchain-openai
+langchain-mistralai
+langchain-groq
+ragas==0.4.3

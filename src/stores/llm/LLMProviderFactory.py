@@ -7,6 +7,10 @@ class LLMProviderFactory:
         self.config = setting
 
     def create(self,provider:str):
+        provider = provider.lower()
+        key = self.config.OPENAI_API_KEY if provider == "openai" else self.config.COHERE_API_KEY
+        if not key:
+            raise ValueError(f"Configure {provider.upper()}_API_KEY in the project .env file")
         if provider == LLMEnum.OPENAI.value:
             return OPENAIProvider(
                 api_key = self.config.OPENAI_API_KEY,
@@ -24,4 +28,4 @@ class LLMProviderFactory:
                 default_temperature=self.config.GENERATION_DAFAULT_TEMPERATURE
             )
 
-        return None
+        raise ValueError(f"Unsupported LLM provider: {provider}")

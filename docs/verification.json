@@ -1,0 +1,72 @@
+{
+  "recovered_commit": "5909bde8a044149a89f39f31c4bd33e7929c0b2c",
+  "original_files_verified_before_edits": 102,
+  "recovery_commit": "382cb13d694eb4539750df649edc20b25b590c69",
+  "git_independent": true,
+  "remotes": [],
+  "tests": {
+    "passed": 18,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unit_and_contract": 11,
+    "integration": 7,
+    "junit": ".test-artifacts/pytest.xml"
+  },
+  "persistence": {
+    "passed": true,
+    "uploaded_file_count": 15,
+    "uploaded_files_sha256": "a2d3db6925d369452558bf15a9e4102d4f8981f199c7eabb8cb9a0ff5dd3dfd5",
+    "persisted_vectors_in_sample_collection": 6,
+    "search_results_after_recreation": 2,
+    "answer_after_recreation": true
+  },
+  "optional_evaluation": {
+    "image_build": true,
+    "imports": true,
+    "clients_initialized_without_inference": true,
+    "dataset_rows": 1,
+    "dependency_check": "All installed packages are compatible"
+  },
+  "stylepilote_unchanged": true,
+  "stylepilote_before": {
+    "head": "2994c04f570dbe432650532a322922b4ff62ec66",
+    "branch": "codex/react-frontend",
+    "status_counts": {
+      " M": 52,
+      " D": 19,
+      "??": 36
+    },
+    "status_sha256": "87c1e74cedc860788693872159448309c32130ef255ffa8fd415747795db036c",
+    "working_files_sha256": "d34b8f0e56003580863d1a8869699274551640454edf3c501a85550417d2256a",
+    "metadata_sha256": {
+      ".git/HEAD": "58ca79cdb90d3a272266720f1118239931e88e3097c5af57e6c36b97241ee882",
+      ".git/index": "1e50080444f78e49dac0a7259fb6a9b3ffddcb8345a67feb4b6748387014514e",
+      ".git/config": "0ac3d6b9d20cf6577566fc72022bbeedc323ff9d5a6f4fbdee844cf4578cbbc7"
+    },
+    "refs_sha256": "200b119a3c7ace4f8fe79820dad50d9f760f448b55c4778b03107f338cf1ad87",
+    "target_exists": false
+  },
+  "stylepilote_after": {
+    "head": "2994c04f570dbe432650532a322922b4ff62ec66",
+    "branch": "codex/react-frontend",
+    "status_counts": {
+      " M": 52,
+      " D": 19,
+      "??": 36
+    },
+    "status_sha256": "87c1e74cedc860788693872159448309c32130ef255ffa8fd415747795db036c",
+    "working_files_sha256": "d34b8f0e56003580863d1a8869699274551640454edf3c501a85550417d2256a",
+    "metadata_sha256": {
+      ".git/HEAD": "58ca79cdb90d3a272266720f1118239931e88e3097c5af57e6c36b97241ee882",
+      ".git/index": "1e50080444f78e49dac0a7259fb6a9b3ffddcb8345a67feb4b6748387014514e",
+      ".git/config": "0ac3d6b9d20cf6577566fc72022bbeedc323ff9d5a6f4fbdee844cf4578cbbc7"
+    },
+    "refs_sha256": "200b119a3c7ace4f8fe79820dad50d9f760f448b55c4778b03107f338cf1ad87"
+  },
+  "limits": [
+    "Real model inference and paid RAGAS scoring were not run; test inference uses a local deterministic HTTP service.",
+    "Local native Windows installation was documented; runtime verification used Linux Docker containers.",
+    "No frontend, persistent conversation sessions, or user authentication/document authorization was added."
+  ]
+}

@@ -10,7 +10,7 @@ class CoHereProvider(LLMInterface):
                     default_max_input_characters:int=1000,
                     default_generation_max_output_tokens:int=1000,
                     default_temperature:float=0.1):
-        
+
         self.api_key = api_key
         self.default_max_input_characters = default_max_input_characters
         self.default_generation_max_output_tokens = default_generation_max_output_tokens
@@ -18,7 +18,7 @@ class CoHereProvider(LLMInterface):
 
         self.client = cohere.ClientV2(
             api_key=api_key
-            ) 
+            )
 
         self.generation_model_id = None
 
@@ -37,7 +37,7 @@ class CoHereProvider(LLMInterface):
         self.embedding_size = embedding_size
 
 
-    def generate_text(self, prompt: str, chat_history:list=[],max_output_tokens: int=None, temperature: float = None):
+    def generate_text(self, prompt: str, chat_history:list=None,max_output_tokens: int=None, temperature: float = None):
 
         if not self.client:
             self.logger.error("Client is not initialized")
@@ -49,12 +49,13 @@ class CoHereProvider(LLMInterface):
         max_output_tokens = self.default_generation_max_output_tokens if max_output_tokens is None else max_output_tokens
         temperature = self.default_temperature if temperature is None else temperature
 
-        chat_history = self.construct_prompt(prompt, CohereRolesEnum.USER.value)
+        chat_history = list(chat_history or [])
+        chat_history.append(self.construct_prompt(prompt, CohereRolesEnum.USER.value))
 
 
         response = self.client.chat(
             model=self.generation_model_id,
-            messages=[chat_history],
+            messages=chat_history,
             max_tokens=max_output_tokens,
             temperature=temperature,
             thinking= {
@@ -62,11 +63,7 @@ class CoHereProvider(LLMInterface):
                 },
 
         )
-        for content in response.message.content:
-            if content.type=="text":
-                response_text = content.text
-
-        print(response_text)
+        response_text = "".join(content.text for content in (response.message.content or []) if content.type == "text")
         if not response_text :
             self.logger.error("Generation failed")
             return None
@@ -94,10 +91,10 @@ class CoHereProvider(LLMInterface):
             model=self.embedding_model_id,
             input_type=input_type,
             embedding_types=["float"],
-        
+
             # output_dimension=384,
         )
-        
+
         if not response or not response.embeddings or not response.embeddings.float[0] :
             self.logger.error("Embedding failed")
             return None
