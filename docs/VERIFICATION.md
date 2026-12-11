@@ -6,7 +6,7 @@
 - All 102 historical files were verified byte for byte before edits; [manifest](recovery-manifest.json).
 - Fresh recovery commit: `382cb13d694eb4539750df649edc20b25b590c69`. Preparation changes are committed separately.
 - The new `.git` is an ordinary directory with no shared object-store alternates or common-directory file. The original source commit is absent from its object store.
-- No remote was created; nothing was pushed.
+- At the extraction checkpoint, no remote had been created and nothing had been pushed. Subsequent publication is authorized separately; the source repository is [Abdel-hami/multimodal-rag](https://github.com/Abdel-hami/multimodal-rag), on `main`.
 
 ## Backend tests
 

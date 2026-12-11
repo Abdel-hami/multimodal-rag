@@ -166,4 +166,4 @@ See [verification results](docs/VERIFICATION.md) for the checks performed during
 - Add user authentication and document authorization before exposing private uploads to multiple users.
 - Choose a license before publishing; the recovered `LICENSE` file was empty.
 
-No Git remote is configured. Publishing to a new GitHub repository is a separate, explicit step.
+The private source repository is [Abdel-hami/multimodal-rag](https://github.com/Abdel-hami/multimodal-rag). The default branch is `main`. Commit identity is Abdelhamid El Bouni <elbouni2003@gmail.com>.

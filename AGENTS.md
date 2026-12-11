@@ -12,6 +12,6 @@ Keep its FastAPI route/controller/model/provider architecture. Do not add depend
 - Local API: `uvicorn main:app --app-dir src --host 127.0.0.1 --port 8100`.
 - Tests: `pytest -q -m "not integration"` (requires Tesseract). Full disposable Docker integration commands are in README.md. Use only the `multimodal-rag-test` Compose project for tests.
 - Never run tests against another application's database or use its provider credentials.
-- No Git remote is configured. Creating a remote or pushing requires explicit authorization.
+- Repository: `https://github.com/Abdel-hami/multimodal-rag.git` (private), default branch `main`. Create remotes or push only when explicitly authorized by the user.
 
 Read README.md and docs/RECOVERY.md for deployment details and known limits.
